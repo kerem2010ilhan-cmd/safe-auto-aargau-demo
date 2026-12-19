@@ -93,6 +93,14 @@ const UI = (() => {
     $('#menu').classList.add('on'); Sound.uiOpen();
     renderTab(true);
   }
+  // Esc / Android back: close the topmost thing. Returns false when nothing was open.
+  function back(openOpts) {
+    if (!G || titleMode || G.P.dead || G.ended || G.cine) return false;
+    if (G.build) { Game.endBuild(); return true; }
+    if (open || $('#talk').classList.contains('on') || $('#lore').classList.contains('on')) { closeAll(); return true; }
+    if (openOpts) { openMenu('opts'); return true; }
+    return false;
+  }
   function closeAll() {
     if (open) Sound.uiClose();
     open = false; $('#menu').classList.remove('on'); $('#talk').classList.remove('on'); $('#lore').classList.remove('on');
@@ -206,7 +214,7 @@ const UI = (() => {
   function tabOpts() {
     const v = Sound.vol();
     const sl = (k, n) => `<label class="sl">${n}<input type="range" min="0" max="1" step="0.05" value="${v[k]}" data-vol="${k}" id="vol-${k}"></label>`;
-    return `<div class="cols"><div><h3>Game</h3><button class="btn" data-save="1">Save game</button> <button class="btn red" data-quit="1">Save &amp; quit to title</button><p class="muted">The game autosaves every 90 seconds, when you sleep and when you evolve. Saves are stored in this browser.</p>
+    return `<div class="cols"><div><h3>Game</h3><button class="btn" data-save="1">Save game</button> <button class="btn red" data-quit="1">Save and quit to title</button>${Platform.canQuit ? ' <button class="btn red" data-exit="1">Save and exit</button>' : ''}<p class="muted">The game autosaves every 90 seconds, when you sleep and when you evolve.${Platform.native ? '' : ' Saves are stored in this browser.'}</p>
       <h3>Sound</h3>${sl('master', 'Master')}${sl('sfx', 'Effects')}${sl('amb', 'Ambience')}${sl('mus', 'Music')}</div>
       <div>${controlsHTML()}</div></div>`;
   }
@@ -307,6 +315,7 @@ const UI = (() => {
     else if (d.close) { closeAll(); }
     else if (d.save) { Game.save(); }
     else if (d.quit) { Game.save(); location.reload(); }
+    else if (d.exit) { Game.save(); Platform.quit(); }
     else if (d.dep !== undefined) { Game.deposit(d.dep === '1'); renderTab(); }
     else if (d.wd) { Game.withdraw(d.wd, +d.q); renderTab(); }
     else if (d.respawn) { $('#death').classList.remove('on'); respawn(); }
@@ -343,7 +352,7 @@ const UI = (() => {
     if (e.repeat && !['w', 'a', 's', 'd'].includes(k)) { return; }
     held.add(k); moveFromKeys();
     if ($('#death').classList.contains('on') || G.ended) return;
-    if (k === 'escape') { if (G.build) Game.endBuild(); else if (open || $('#talk').classList.contains('on') || $('#lore').classList.contains('on')) closeAll(); else openMenu('opts'); return; }
+    if (k === 'escape') { back(true); return; }
     const menuKeys = { i: 'bag', tab: 'bag', k: 'craft', b: 'build', v: 'evo', t: 'tech', g: 'tribe', l: 'quests', m: 'map', p: 'opts' };
     if (menuKeys[k]) { if (open && tab === menuKeys[k]) closeAll(); else { closeAll(); openMenu(menuKeys[k]); } return; }
     if (open || G.paused) { if ((k === 'e' || k === ' ') && ($('#lore').classList.contains('on') || $('#talk').classList.contains('on'))) closeAll(); return; }
@@ -417,5 +426,5 @@ const UI = (() => {
   tbtn('#tTHROW', () => playerThrow());
   tbtn('#tSPEC', () => playerSpecial());
   tbtn('#tEAT', () => eatBest());
-  return { toast, hint, hud, prompt, evoReady: evoReadyUI, open: openMenu, closeAll, dirty: () => { dirtyF = true; }, talk, lore, sleep, wake, death, evoBanner, buildBar, endingText, ending, startGame, saved, controlsHTML, isTouch: () => touch };
+  return { toast, hint, hud, prompt, evoReady: evoReadyUI, open: openMenu, closeAll, back, isOpen: () => open, dirty: () => { dirtyF = true; }, talk, lore, sleep, wake, death, evoBanner, buildBar, endingText, ending, startGame, saved, controlsHTML, isTouch: () => touch };
 })();

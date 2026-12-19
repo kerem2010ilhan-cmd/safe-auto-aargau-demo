@@ -1,0 +1,11 @@
+{
+  "appId": "com.example.primal",
+  "appName": "PRIMAL",
+  "webDir": "www",
+  "backgroundColor": "#1a1410",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

@@ -6,9 +6,7 @@
 <title>PRIMAL: Rise of Civilization</title>
 <meta name="claude:search" content="PRIMAL: Rise of Civilization is a playable 2D pixel-art survival evolution game. You start as a monkey in a prehistoric jungle, gather, hunt, fish, build shelters, evolve through seven stages into a human, recruit a tribe, assign jobs and raise a civilization. It has day and night lighting, weather, procedural sound, touch controls and saving. Similar to survival crafting and colony sim games.">
 <meta name="theme-color" content="#120c08">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 :root{--bg:#120c08;--panel:#21170f;--panel2:#2c2016;--line:#0c0805;--rim:#6b4e32;--rim2:#a8804e;--ink:#f6e8c8;--mut:#b9a284;--gold:#ffd36a;--teal:#4fd8c8;--red:#ff6a4a;--green:#9be26a;color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -202,6 +200,7 @@ body.touch #prompt{bottom:auto;top:62px}body.touch #buildbar{bottom:auto;top:58p
     <button class="btn gold big" id="bContinue" style="display:none">Continue</button>
     <button class="btn big" id="bNew">New game</button>
     <button class="btn dim" data-howto="1">How to play</button>
+    <button class="btn dim" id="bExit" style="display:none">Exit game</button>
   </div>
   <div id="howto" class="panel">
     <h3>The loop</h3><p>Explore, gather, survive, craft, hunt, evolve, recruit, build, expand. You begin as a small monkey. Eat, climb, throw stones and earn <b>insight</b> to evolve through seven stages into the founder of a civilization. Read ancient glyphs and discover new lands for <b>ideas</b> to research technology.</p>
@@ -211,6 +210,7 @@ body.touch #prompt{bottom:auto;top:62px}body.touch #buildbar{bottom:auto;top:58p
 </div>
 <div id="confirmNew"><div class="panel dlg"><h2>Start a new world?</h2><p>Your current saved game will be replaced when the new one saves.</p><div class="tools"><button class="btn red" data-newgame="1">Start new world</button><button class="btn dim" data-nocancel="1">Cancel</button></div></div></div>
 
+<script src="js/platform.js"></script>
 <script src="js/util.js"></script>
 <script src="js/data.js"></script>
 <script src="js/audio.js"></script>

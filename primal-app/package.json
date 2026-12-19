@@ -1,0 +1,75 @@
+{
+  "name": "primal",
+  "productName": "PRIMAL",
+  "version": "1.0.0",
+  "description": "PRIMAL: Rise of Civilization - survival evolution game",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "web": "node scripts/copy-web.mjs",
+    "start": "npm run web && electron .",
+    "set-app": "node scripts/set-app.mjs",
+    "dist:win": "npm run web && electron-builder --win portable nsis --x64",
+    "dist:mac": "npm run web && electron-builder --mac dmg --universal",
+    "dist:linux": "npm run web && electron-builder --linux AppImage --x64",
+    "steam:win": "npm run web && electron-builder --dir --win --x64",
+    "steam:mac": "npm run web && electron-builder --dir --mac --universal",
+    "steam:linux": "npm run web && electron-builder --dir --linux --x64",
+    "android:sync": "npm run web && cap sync android",
+    "android:icons": "capacitor-assets generate --android --iconBackgroundColor \"#1a1410\" --splashBackgroundColor \"#1a1410\"",
+    "android:open": "npm run android:sync && cap open android",
+    "android:apk": "npm run android:sync && node scripts/gradle.mjs assembleDebug",
+    "android:patch": "node scripts/patch-android.mjs"
+  },
+  "build": {
+    "appId": "com.example.primal",
+    "productName": "PRIMAL",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "electron/**",
+      "www/**",
+      "package.json"
+    ],
+    "icon": "assets/icon.png",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "category": "public.app-category.games",
+      "target": [
+        "dmg"
+      ]
+    },
+    "linux": {
+      "category": "Game",
+      "target": [
+        "AppImage"
+      ]
+    },
+    "publish": null
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

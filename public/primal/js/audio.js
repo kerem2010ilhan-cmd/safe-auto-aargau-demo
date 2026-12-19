@@ -235,5 +235,5 @@ const Sound = (() => {
   }
   function musDest(wet) { const g = ac.createGain(); g.connect(mus); if (wet) g.connect(verbIn); return g; }
   function setVol(k, v) { vol[k] = v; try { localStorage.setItem('primal_vol', JSON.stringify(vol)); } catch (e) { } if (!ac) return; ({ master, sfx, amb, mus })[k].gain.value = v; }
-  return Object.assign(S, { init, update, listener, setVol, vol: () => vol, ready: () => !!ac });
+  return Object.assign(S, { init, update, listener, setVol, vol: () => vol, ready: () => !!ac, ctx: () => ac });
 })();

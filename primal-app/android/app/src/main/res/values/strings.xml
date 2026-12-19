@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PRIMAL</string>
+    <string name="title_activity_main">PRIMAL</string>
+    <string name="package_name">com.example.primal</string>
+    <string name="custom_url_scheme">com.example.primal</string>
+</resources>
